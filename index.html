@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#12372a">
+    <title>UniVerse | Smart Campus Navigator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#home" aria-label="UniVerse home">
+            <span class="brand-mark">UV</span>
+            <span>UniVerse</span>
+        </a>
+        <nav aria-label="Main navigation">
+            <a class="nav-link active" href="#home">Home</a>
+            <a class="nav-link" href="#explore">Explore</a>
+            <a class="nav-link" href="#route">Route planner</a>
+            <a class="nav-link" href="#departments">Departments</a>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">◐</button>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="eyebrow">Campus directory</p>
+                <h1>Find your way,<br><span>without the guesswork.</span></h1>
+                <p class="hero-copy">Explore departments, laboratories, study spaces, and essential campus services in one place.</p>
+
+                <div class="search-shell">
+                    <label class="search-field" for="searchInput">
+                        <span aria-hidden="true">⌕</span>
+                        <input type="search" id="searchInput" placeholder="Search a place or department" autocomplete="off">
+                    </label>
+                    <button class="search-button" id="searchButton" type="button">Explore</button>
+                </div>
+                <p class="search-status" id="searchStatus" aria-live="polite"></p>
+
+                <div class="quick-stats" aria-label="Campus directory summary">
+                    <div><strong id="placeCount">24</strong><span>Locations</span></div>
+                    <div><strong>8</strong><span>Departments</span></div>
+                    <div><strong>6</strong><span>Blocks</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="explore-section" id="explore">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow dark">Explore campus</p>
+                    <h2>Popular destinations</h2>
+                </div>
+                <button class="favorites-filter" id="favoritesFilter" type="button">Saved <span id="savedCount">0</span></button>
+            </div>
+
+            <div class="filter-row" id="categoryFilters" aria-label="Filter locations">
+                <button class="filter-chip active" type="button" data-category="All">All</button>
+                <button class="filter-chip" type="button" data-category="Academic">Academic</button>
+                <button class="filter-chip" type="button" data-category="Department">Departments</button>
+                <button class="filter-chip" type="button" data-category="Facility">Facilities</button>
+                <button class="filter-chip" type="button" data-category="Student life">Student life</button>
+            </div>
+
+            <div class="location-grid" id="locationGrid"></div>
+            <p class="empty-state" id="emptyState" hidden>No matching campus locations found.</p>
+        </section>
+
+        <section class="route-section" id="route">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow dark">Smart wayfinding</p>
+                    <h2>Plan a campus route</h2>
+                </div>
+            </div>
+            <div class="route-layout">
+                <div class="route-controls">
+                    <label for="startLocation">Starting point</label>
+                    <select id="startLocation"></select>
+                    <label for="endLocation">Destination</label>
+                    <select id="endLocation"></select>
+                    <label for="routeMode">Preferred route</label>
+                    <div class="route-mode" id="routeMode">
+                        <button class="mode-button active" type="button" data-mode="fastest">Fastest</button>
+                        <button class="mode-button" type="button" data-mode="accessible">Accessible</button>
+                    </div>
+                    <button class="direction-button" id="planRoute" type="button">Build route</button>
+                </div>
+                <div class="campus-map" id="campusMap" aria-label="Interactive campus block map">
+                    <div class="map-road horizontal road-one"></div>
+                    <div class="map-road horizontal road-two"></div>
+                    <div class="map-road vertical road-three"></div>
+                    <div class="map-road vertical road-four"></div>
+                    <div class="map-node gate" data-location="office">Gate</div>
+                    <div class="map-node main" data-location="library">Main</div>
+                    <div class="map-node science" data-location="physics-lab">Science</div>
+                    <div class="map-node tech" data-location="cse-lab">Tech</div>
+                    <div class="map-node engineering" data-location="ece-lab">Eng</div>
+                    <div class="map-node student" data-location="canteen">Hub</div>
+                    <svg class="route-line" id="routeLine" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                        <polyline points="" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                    </svg>
+                    <div class="map-legend"><span></span> Your route</div>
+                </div>
+            </div>
+            <p class="route-result" id="routeResult" aria-live="polite"></p>
+        </section>
+
+        <section class="pulse-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow dark">Today at campus</p>
+                    <h2>Campus pulse</h2>
+                </div>
+                <button class="favorites-filter" id="openNowFilter" type="button">Open now</button>
+            </div>
+            <div class="pulse-grid" id="pulseGrid"></div>
+        </section>
+
+        <section class="departments-section" id="departments">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow dark">Academic blocks</p>
+                    <h2>Departments</h2>
+                </div>
+            </div>
+            <div class="department-grid" id="departmentGrid"></div>
+        </section>
+
+        <section class="campus-section" id="about">
+            <div>
+                <p class="eyebrow dark">Need a starting point?</p>
+                <h2>Campus help desk</h2>
+                <p>Start at the Main Building reception. The help desk team can guide you to academic blocks, hostels, and transport points.</p>
+                <button class="outline-button" type="button" id="showHelpdesk">View help desk</button>
+            </div>
+            <div class="campus-status">
+                <span class="status-dot"></span>
+                <div><strong>Campus open</strong><small>Reception: 8:00 AM - 6:00 PM</small></div>
+            </div>
+        </section>
+    </main>
+
+    <aside class="detail-panel" id="detailPanel" aria-hidden="true" aria-label="Location details">
+        <button class="panel-close" id="panelClose" type="button" aria-label="Close location details">×</button>
+        <div id="locationDetails"></div>
+    </aside>
+    <div class="panel-backdrop" id="panelBackdrop"></div>
+
+    <footer>
+        <div class="brand footer-brand"><span class="brand-mark">UV</span><span>UniVerse</span></div>
+        <p>Smart campus directions for every student.</p>
+        <p>© 2026 UniVerse</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
